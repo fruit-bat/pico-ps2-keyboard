@@ -1,0 +1,13 @@
+; A PS/2 keyboard's frames, as it clocks them out: a start bit, 8 data bits,
+; odd parity and a stop bit, each read as the clock falls. The data pin is
+; the IN base, and the clock is the pin after it. All 11 bits are pushed, so
+; the C side can check the start, parity and stop bits.
+
+.program ps2kbd_rx
+
+    set x, 10        ; 11 bits
+bitloop:
+    wait 0 pin 1 [1] ; the clock falls
+    in pins, 1       ; the data
+    wait 1 pin 1     ; the clock rises
+    jmp x-- bitloop
